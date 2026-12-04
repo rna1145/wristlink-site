@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6f3">
+<meta name="description" content="WristLink（腕间联动）隐私政策 / Privacy Policy：离线电子书、本地音乐与手表视频的数据处理与零收集声明。">
+<title>隐私政策 · Privacy Policy · 腕间联动 WristLink</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f5f6f3; --surface: #fff; --ink: #172b35; --body: #344a53;
+  --muted: #667b82; --line: #dce5e3; --accent: #316d78; --hero: #e9f1ee;
+  --shadow: 0 18px 50px rgba(31, 64, 66, .065);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.container { width: min(100% - 48px, 1120px); margin-inline: auto; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 690; text-decoration: none; white-space: nowrap; }
+.brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: var(--ink); color: #e4f2ed; }
+.brand-mark svg { width: 20px; height: 20px; }
+.nav-right { display: flex; align-items: center; gap: 18px; }
+.lang-btn {
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper); color: var(--body); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+.top-link { color: var(--body); font-size: 14px; font-weight: 600; text-decoration: none; }
+.top-link:hover { color: var(--accent); }
+.hero { position: relative; overflow: hidden; background: var(--hero); border-bottom: 1px solid var(--line); }
+.hero::before, .hero::after { position: absolute; border: 1px solid rgba(49, 109, 120, .12); border-radius: 50%; content: ""; pointer-events: none; }
+.hero::before { width: 560px; height: 560px; top: -388px; right: -140px; }
+.hero::after { width: 440px; height: 440px; right: 17%; bottom: -365px; }
+.hero-inner { position: relative; min-height: 268px; display: flex; flex-direction: column; justify-content: center; padding-block: 52px 58px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow::before { display: block; width: 20px; height: 2px; background: currentColor; content: ""; }
+h1 { margin: 0; font-size: clamp(38px, 4.8vw, 62px); font-weight: 720; letter-spacing: -.045em; line-height: 1.16; }
+.hero-summary { margin: 18px 0 0; color: var(--body); font-size: clamp(15px, 1.5vw, 17px); line-height: 1.75; max-width: 58ch; }
+.hero-number { position: absolute; right: 5px; bottom: -47px; color: rgba(49, 109, 120, .085); font-size: clamp(150px, 20vw, 260px); font-weight: 760; letter-spacing: -.11em; line-height: 1; user-select: none; }
+.page-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: clamp(40px, 6.5vw, 104px); align-items: start; padding-block: 60px 104px; }
+.toc { position: sticky; top: 30px; }
+.toc-label { margin: 0 0 18px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.toc-links { display: grid; gap: 4px; border-left: 1px solid var(--line); }
+.toc a { display: block; margin-left: -1px; padding: 10px 0 10px 17px; border-left: 2px solid transparent; color: var(--muted); font-size: 14px; font-weight: 580; line-height: 1.35; text-decoration: none; }
+.toc a:hover { border-left-color: var(--accent); color: var(--accent); }
+.policy { min-width: 0; }
+.policy-section { display: grid; grid-template-columns: 45px minmax(0, 1fr); gap: 20px; padding: 0 0 40px; scroll-margin-top: 28px; }
+.policy-section + .policy-section { padding-top: 40px; border-top: 1px solid var(--line); }
+.section-number { padding-top: 5px; color: var(--accent); font-size: 13px; font-weight: 740; font-variant-numeric: tabular-nums; }
+h2 { margin: 0 0 15px; font-size: clamp(20px, 2.1vw, 24px); font-weight: 690; letter-spacing: -.03em; line-height: 1.4; }
+.policy p { max-width: 64ch; margin: 0 0 12px; color: var(--body); font-size: 16px; line-height: 1.9; overflow-wrap: anywhere; }
+.policy p:last-child { margin-bottom: 0; }
+.contact { margin-top: 8px; padding: 30px 32px 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.contact-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.email-link { display: inline-flex; align-items: center; gap: 10px; padding: 10px 0 4px; border-bottom: 1px solid var(--accent); color: var(--accent); font-size: 16px; font-weight: 650; text-decoration: none; }
+.email-link svg { width: 18px; height: 18px; }
+.footer { border-top: 1px solid var(--line); }
+.footer-inner { display: flex; justify-content: space-between; gap: 16px; padding-block: 24px; color: var(--muted); font-size: 13px; }
+.footer a { text-decoration: none; }
+.footer a:hover { color: var(--accent); }
+[data-lang="en"] { display: none; }
+body.en [data-lang="zh"] { display: none; }
+body.en [data-lang="en"] { display: block; }
+body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
+span[data-lang="zh"], a[data-lang="zh"] { display: inline; }
+@media (max-width: 760px) {
+  .container { width: min(100% - 36px, 620px); }
+  .page-layout { display: block; padding-block: 32px 70px; }
+  .toc { position: static; margin-bottom: 36px; }
+  .toc-links { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; border-left: 0; }
+  .toc a { flex: none; margin: 0; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); white-space: nowrap; font-size: 13px; }
+  .policy-section { grid-template-columns: 31px minmax(0, 1fr); gap: 13px; padding-bottom: 32px; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #111b21; --surface: #19262c; --ink: #edf4f1; --body: #c7d5d2;
+    --muted: #a1b3b2; --line: #33454a; --accent: #90c8c9; --hero: #1d3237;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .16);
+  }
+  .brand-mark { background: #d5eee8; color: #16323b; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="3" width="10" height="18" rx="2.5"/><path d="M7.5 17.5h2"/>
+          <rect x="15" y="7" width="5.5" height="10" rx="2"/><path d="M16.5 5.5h2.5M16.5 18.5h2.5"/>
+        </svg>
+      </span>
+      <span data-lang="zh">腕间联动</span><span data-lang="en">WristLink</span>
+    </a>
+    <div class="nav-right">
+      <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+      <a class="top-link" href="../support/"><span data-lang="zh">支持与帮助 ↗</span><span data-lang="en">Support ↗</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow"><span data-lang="zh">腕间联动 v1.2 · 隐私政策</span><span data-lang="en">WristLink v1.2 · Privacy Policy</span></p>
+    <h1><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy Policy</span></h1>
+    <p class="hero-summary">
+      <span data-lang="zh">不收集任何个人数据、无需注册账号、无广告无追踪。关于本地文件、局域网直传、私有书库与内购校验的完整说明。</span>
+      <span data-lang="en">Zero data collected, no accounts, no ads, and no tracking. How WristLink handles your local files, LAN transfer, private libraries, and purchases.</span>
+    </p>
+    <span class="hero-number" aria-hidden="true">01</span>
+  </div>
+</div>
+
+<main class="container page-layout">
+  <nav class="toc" aria-label="Table of contents">
+    <p class="toc-label"><span data-lang="zh">本页内容</span><span data-lang="en">On This Page</span></p>
+    <div class="toc-links">
+      <a href="#files"><span data-lang="zh">本地文件与同步</span><span data-lang="en">Local Files & Sync</span></a>
+      <a href="#network"><span data-lang="zh">局域网与私有书库</span><span data-lang="en">LAN & OPDS/WebDAV</span></a>
+      <a href="#purchases"><span data-lang="zh">内购与权限说明</span><span data-lang="en">Purchases & Permissions</span></a>
+      <a href="#usage"><span data-lang="zh">零数据收集承诺</span><span data-lang="en">Data Not Collected</span></a>
+      <a href="#deletion"><span data-lang="zh">保存与删除</span><span data-lang="en">Retention & Deletion</span></a>
+      <a href="#contact"><span data-lang="zh">联系开发者</span><span data-lang="en">Contact</span></a>
+    </div>
+  </nav>
+
+  <article class="policy">
+    <section class="policy-section" id="files">
+      <span class="section-number" aria-hidden="true">01</span>
+      <div>
+        <h2><span data-lang="zh">本地文件、阅读记录与双端同步</span><span data-lang="en">Local Files, Reading Progress & Sync</span></h2>
+        <p data-lang="zh">腕间联动仅在你的设备本地保存你主动导入的小说、音乐、有声书、视频、自定义字体、书签、阅读进度与偏好设置。同步时，应用通过 Apple 原生 WatchConnectivity 在你的 iPhone 与已配对的 Apple Watch 之间点对点传输，不经过任何开发者服务器。</p>
+        <p data-lang="en">WristLink stores your imported books, music, audiobooks, videos, custom fonts, bookmarks, reading progress, and preferences exclusively on your own devices. Syncing between your iPhone and paired Apple Watch uses Apple’s native WatchConnectivity framework directly without passing through any developer server.</p>
+      </div>
+    </section>
+
+    <section class="policy-section" id="network">
+      <span class="section-number" aria-hidden="true">02</span>
+      <div>
+        <h2><span data-lang="zh">局域网上传、手表独立 Wi-Fi 与私有书库</span><span data-lang="en">LAN Wi-Fi Transfer & Private Libraries</span></h2>
+        <p data-lang="zh">当你在 iPhone「手表 → 局域网上传」或 Apple Watch「设置 → 手表 Wi-Fi 上传」手动开启服务后，同一局域网内持有临时地址的浏览器可向设备发送或管理文件；关闭开关或退出页面后服务立即停止。</p>
+        <p data-lang="zh">若你主动配置 OPDS 或 WebDAV 私有书库地址，应用仅直接连接你指定的服务器拉取书目与文件，凭据仅安全保存在设备本地钥匙串中，绝不上传第三方。</p>
+        <p data-lang="en">When you manually enable Wi-Fi Transfer in iPhone (“Watch → Wi-Fi Transfer”) or Apple Watch (“Settings → Watch Wi-Fi Upload”), a browser on the same local Wi-Fi network with the temporary session URL can transfer files directly to your device. Turning off the switch stops the local server immediately.</p>
+        <p data-lang="en">If you configure an optional OPDS or WebDAV server, WristLink connects only to the address you specify. Any server credentials are stored locally in the system Keychain and never shared externally.</p>
+      </div>
+    </section>
+
+    <section class="policy-section" id="purchases">
+      <span class="section-number" aria-hidden="true">03</span>
+      <div>
+        <h2><span data-lang="zh">App 内购买与系统权限</span><span data-lang="en">In-App Purchases & System Permissions</span></h2>
+        <p data-lang="zh">一次性买断「腕间联动 终身 Pro」以及早期付费用户的免费继承校验全部由 Apple StoreKit 2 在系统层完成，开发者无法获取你的支付卡号或 Apple 账户密码。</p>
+        <p data-lang="zh">应用不请求相机、麦克风、通讯录、定位、Face ID 或完整相册读写权限（导入视频仅使用系统隐私安全的 PhotosPicker 选择器）。</p>
+        <p data-lang="en">The one-time Lifetime Pro purchase, Restore Purchases, and automatic grandfathering for earlier paid versions are verified entirely by Apple’s StoreKit 2 framework. The developer never sees your payment details or Apple Account credentials.</p>
+        <p data-lang="en">WristLink does not request Camera, Microphone, Contacts, Location, Face ID, or full Photo Library access (video import uses Apple’s privacy-preserving system PhotosPicker).</p>
+      </div>
+    </section>
+
+    <section class="policy-section" id="usage">
+      <span class="section-number" aria-hidden="true">04</span>
+      <div>
+        <h2><span data-lang="zh">零数据收集承诺</span><span data-lang="en">Data Not Collected</span></h2>
+        <p data-lang="zh">腕间联动无需注册或登录账号，不集成任何第三方广告 SDK、统计分析 SDK 或行为追踪组件，不会向开发者或第三方上传你的任何文件、书名、听歌或观影记录。你主动发送的支持邮件仅用于回复并解决你的问题。</p>
+        <p data-lang="en">WristLink requires no account or sign-in, contains zero ads, and integrates no third-party analytics or tracking SDKs. None of your files, reading history, or playback data ever leave your devices. Support emails you choose to send are used solely to assist you.</p>
+      </div>
+    </section>
+
+    <section class="policy-section" id="deletion">
+      <span class="section-number" aria-hidden="true">05</span>
+      <div>
+        <h2><span data-lang="zh">数据保存与删除</span><span data-lang="en">Data Retention & Deletion</span></h2>
+        <p data-lang="zh">你可随时在应用内删除任意文件，或在 iPhone「手表 → 手表上的内容」单独管理手表端副本，亦可直接卸载应用以彻底清除该设备上的全部本地数据。如需删除曾发送给我们的支持邮件，请通过下方邮箱联系。</p>
+        <p data-lang="en">You can delete any imported file within the app, manage Watch-only copies under “Watch → On Apple Watch”, or uninstall the app to erase all local data on that device. To request deletion of prior support emails, contact us below.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-top">
+        <h2><span data-lang="zh">联系开发者</span><span data-lang="en">Contact Developer</span></h2>
+        <span class="section-number" aria-hidden="true">06</span>
+      </div>
+      <a class="email-link" href="mailto:hanxiang1145@outlook.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        hanxiang1145@outlook.com
+      </a>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© 2026 WristLink · 腕间联动</span>
+    <a href="../support/"><span data-lang="zh">支持与帮助</span><span data-lang="en">Support & FAQ</span></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('langToggle');
+  var preferEn = (navigator.language || '').toLowerCase().indexOf('zh') !== 0;
+  if (location.search.indexOf('lang=en') !== -1 || (preferEn && location.search.indexOf('lang=zh') === -1)) {
+    document.body.classList.add('en');
+  }
+  btn.addEventListener('click', function () {
+    document.body.classList.toggle('en');
+  });
+})();
+</script>
+</body>
+</html>
