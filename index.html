@@ -3,30 +3,1011 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="WristLink（腕间联动）— Apple Watch 离线随身媒体库：电子书、本地音乐与腕上短视频。">
-<title>腕间联动 · WristLink</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="WristLink（腕间联动）— Apple Watch 离线随身媒体库：14 种格式电子书、无损音乐与双端 LRC 歌词、表盘超清离线短视频。免费体验，一次买断终身 Pro。">
+<title>腕间联动 WristLink — Apple Watch 离线随身媒体库</title>
 <style>
-:root { color-scheme: light dark; --bg:#f5f6f3; --card:#fff; --ink:#172b35; --muted:#566a72; --line:#dce5e3; --accent:#316d78; }
-@media (prefers-color-scheme: dark) { :root { --bg:#111b21; --card:#19262c; --ink:#edf4f1; --muted:#a1b3b2; --line:#33454a; --accent:#90c8c9; } }
-* { box-sizing: border-box; }
-body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif; }
-main { width:min(100%, 560px); padding:40px 36px; border:1px solid var(--line); border-radius:22px; background:var(--card); }
-h1 { margin:0 0 10px; font-size:32px; letter-spacing:-.03em; }
-p { margin:0 0 28px; color:var(--muted); line-height:1.75; font-size:15px; }
-.links { display:grid; gap:12px; }
-a { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border:1px solid var(--line); border-radius:14px; text-decoration:none; color:var(--ink); font-weight:600; }
-a:hover { border-color:var(--accent); color:var(--accent); }
+:root {
+  --bg-dark: #000000;
+  --surface-dark: #141416;
+  --surface-dark-2: #1c1c1f;
+  --bg-light: #fbfbfd;
+  --surface-light: #ffffff;
+  --surface-tint: #f5f5f7;
+  --ink-dark: #f5f5f7;
+  --muted-dark: #98989f;
+  --ink-light: #1d1d1f;
+  --muted-light: #6e6e73;
+  --blue: #0071e3;
+  --blue-bright: #2997ff;
+  --gold: #dfc395;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg-dark); }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink-dark);
+  background: var(--bg-dark);
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 3px; border-radius: 6px; }
+
+/* Bilingual toggles */
+[data-lang="en"] { display: none; }
+body.en [data-lang="zh"] { display: none; }
+body.en [data-lang="en"] { display: block; }
+body.en span[data-lang="en"], body.en a[data-lang="en"] { display: inline; }
+span[data-lang="zh"], a[data-lang="zh"] { display: inline; }
+
+/* Sticky Apple Frosted Global Nav */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 56px;
+  background: rgba(12, 12, 14, 0.72);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.35s var(--spring), border-color 0.35s var(--spring);
+}
+.nav.on-light {
+  background: rgba(251, 251, 253, 0.78);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+  color: var(--ink-light);
+}
+.nav-inner {
+  max-width: 1120px; height: 100%; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 16px; font-weight: 600; letter-spacing: -0.02em;
+}
+.brand-dot {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: linear-gradient(145deg, #2b2d34, #111216);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid; place-items: center; color: #f5f5f7;
+}
+.nav.on-light .brand-dot { background: #1d1d1f; border-color: rgba(0,0,0,0.1); }
+.nav-links { display: flex; align-items: center; gap: 24px; font-size: 13px; font-weight: 500; }
+.nav-links a { opacity: 0.78; transition: opacity 0.2s; }
+.nav-links a:hover { opacity: 1; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.lang-pill {
+  padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.18); color: inherit; opacity: 0.85;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.nav.on-light .lang-pill { border-color: rgba(0, 0, 0, 0.16); }
+.lang-pill:hover { opacity: 1; border-color: var(--blue-bright); }
+.nav-cta {
+  padding: 6px 14px; border-radius: 999px; background: var(--blue); color: #fff !important;
+  font-size: 12px; font-weight: 600; transition: background 0.2s, transform 0.2s var(--spring);
+}
+.nav-cta:hover { background: #0077ed; transform: translateY(-0.5px); }
+.scroll-bar {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 0%;
+  background: linear-gradient(90deg, var(--blue-bright), var(--gold));
+  transition: width 0.08s linear;
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative; min-height: min(100svh, 900px); padding: 112px 24px 88px;
+  display: flex; align-items: center; justify-content: center;
+  background: #000000; overflow: hidden;
+}
+.hero-aura {
+  position: absolute; inset: -10%; pointer-events: none;
+  transition: opacity 0.9s var(--spring), background 0.9s var(--spring);
+  animation: auraBreathe 9s ease-in-out infinite alternate;
+  background:
+    radial-gradient(640px 560px at 66% 52%, rgba(223, 195, 149, 0.22), transparent 68%),
+    radial-gradient(680px 580px at 26% 24%, rgba(41, 151, 255, 0.16), transparent 70%);
+}
+@keyframes auraBreathe {
+  from { transform: scale(1) translate3d(0, 0, 0); opacity: 0.9; }
+  to { transform: scale(1.04) translate3d(1%, -1%, 0); opacity: 1; }
+}
+.hero[data-mode="video"] .hero-aura {
+  background:
+    radial-gradient(680px 600px at 66% 54%, rgba(242, 158, 76, 0.24), transparent 66%),
+    radial-gradient(700px 600px at 42% 38%, rgba(56, 142, 196, 0.22), transparent 68%);
+}
+.hero[data-mode="music"] .hero-aura {
+  background:
+    radial-gradient(700px 620px at 64% 52%, rgba(82, 152, 255, 0.28), transparent 68%),
+    radial-gradient(560px 520px at 32% 64%, rgba(128, 188, 255, 0.14), transparent 70%);
+}
+.hero-grid {
+  position: relative; z-index: 2; max-width: 1120px; width: 100%;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  gap: clamp(40px, 6vw, 88px); align-items: center;
+}
+.hero-copy { animation: heroGlide 0.85s var(--spring) both; }
+@keyframes heroGlide { from { transform: translateY(16px); } to { transform: translateY(0); } }
+
+.hero-version {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--gold); margin-bottom: 18px;
+  letter-spacing: 0.02em;
+}
+.hero-version::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 12px rgba(223, 195, 149, 0.8);
+}
+.hero h1 {
+  font-size: clamp(44px, 5.8vw, 72px); font-weight: 700;
+  line-height: 1.08; letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f8 66%, #aeb8c6 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  margin-top: 22px; max-width: 44ch;
+  font-size: clamp(17px, 1.7vw, 20px); line-height: 1.62; color: var(--muted-dark);
+}
+.hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 34px; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 26px; border-radius: 999px; background: var(--blue); color: #fff;
+  font-size: 16px; font-weight: 600; letter-spacing: -0.01em;
+  box-shadow: 0 12px 32px rgba(0, 113, 227, 0.34);
+  transition: transform 0.25s var(--spring), background 0.2s, box-shadow 0.25s;
+}
+.btn-primary:hover { background: #0077ed; transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0, 113, 227, 0.45); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 24px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 15px; font-weight: 500; color: #f5f5f7;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.26); }
+
+/* Segmented Mode Switcher (Apple Control Style) */
+.mode-switcher {
+  display: inline-flex; gap: 4px; padding: 5px; margin-top: 36px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+.mode-btn {
+  padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  color: rgba(245, 245, 247, 0.68); transition: all 0.32s var(--spring);
+}
+.mode-btn.active {
+  background: rgba(255, 255, 255, 0.16); color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* INTERACTIVE TITANIUM APPLE WATCH SHOWCASE */
+.stage {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  perspective: 1200px;
+  animation: stageGlide 0.95s var(--spring) both;
+}
+@keyframes stageGlide { from { transform: translateY(18px) scale(0.985); } to { transform: translateY(0) scale(1); } }
+
+.watch-rig {
+  position: relative; width: 320px; height: 392px;
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+.watch-strap-top, .watch-strap-bot {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  width: 174px; height: 74px; z-index: 1;
+  background: repeating-linear-gradient(90deg, #27292e 0px, #35383f 3px, #1e2024 6px);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.72);
+}
+.watch-strap-top { top: -54px; border-radius: 26px 26px 4px 4px; mask-image: linear-gradient(to bottom, transparent, black 48%); -webkit-mask-image: linear-gradient(to bottom, transparent, black 48%); }
+.watch-strap-bot { bottom: -54px; border-radius: 4px 4px 26px 26px; mask-image: linear-gradient(to top, transparent, black 48%); -webkit-mask-image: linear-gradient(to top, transparent, black 48%); }
+
+.watch-case {
+  position: relative; z-index: 3; width: 100%; height: 100%;
+  border-radius: 78px; padding: 15px; overflow: hidden;
+  background: linear-gradient(145deg, #dfd6c8 0%, #989085 26%, #59554f 56%, #a69e92 84%, #dad0c0 100%);
+  box-shadow:
+    0 42px 96px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.3) inset,
+    0 -8px 24px rgba(0, 0, 0, 0.45) inset;
+}
+.watch-case::before {
+  content: ""; position: absolute; inset: -40%; pointer-events: none; z-index: 1;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.24) 49%, transparent 56%);
+  animation: titaniumSheen 7s ease-in-out infinite;
+}
+@keyframes titaniumSheen {
+  0%, 72%, 100% { transform: translateX(-65%); opacity: 0; }
+  84% { opacity: 1; }
+  96% { transform: translateX(65%); opacity: 0; }
+}
+.watch-crown {
+  position: absolute; right: -13px; top: 96px; width: 14px; height: 58px; z-index: 2;
+  border-radius: 5px 8px 8px 5px;
+  background: repeating-linear-gradient(180deg, #cdc4b5 0px, #7b756b 3px, #e3dacb 5px);
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.65);
+}
+.watch-side-btn {
+  position: absolute; right: -7px; top: 184px; width: 7px; height: 74px; z-index: 2;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #b8b0a3, #6d685f, #b8b0a3);
+}
+.watch-bezel-inner {
+  position: relative; z-index: 2; width: 100%; height: 100%;
+  border-radius: 64px; background: #000000; padding: 12px;
+  box-shadow: 0 0 0 2px #0b0b0c inset;
+}
+.watch-oled {
+  position: relative; width: 100%; height: 100%;
+  border-radius: 52px; overflow: hidden; background: #000;
+  user-select: none;
+}
+.watch-clock {
+  position: absolute; right: 20px; top: 14px; z-index: 20;
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.94); text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+}
+
+/* Watch Screens */
+.wscreen {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  transform: scale(0.96);
+  transition: opacity 0.48s var(--spring), transform 0.56s var(--spring);
+}
+.wscreen.active { opacity: 1; pointer-events: auto; transform: scale(1); }
+
+/* Screen 1: Interactive OLED Reader */
+.ws-read {
+  background: #000; padding: 48px 20px 18px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  cursor: pointer;
+}
+.ws-read-chap {
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 16px; font-weight: 700; color: #f5efe4; margin-bottom: 10px;
+}
+.ws-read-body {
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 16px; line-height: 1.62; color: rgba(238, 233, 223, 0.92);
+  transition: opacity 0.25s ease;
+}
+.ws-read-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; color: rgba(255, 255, 255, 0.42); font-variant-numeric: tabular-nums;
+}
+.ws-read-hint {
+  color: rgba(223, 195, 149, 0.78); font-size: 11px;
+}
+
+/* Screen 2: Cinema Video Player */
+.ws-video {
+  background:
+    radial-gradient(circle at 64% 48%, rgba(255, 198, 118, 0.65) 0%, rgba(255, 152, 68, 0.16) 24%, transparent 50%),
+    radial-gradient(circle at 26% 62%, rgba(255, 184, 92, 0.52) 0%, transparent 32%),
+    linear-gradient(180deg, #0c1f33 0%, #17344a 36%, #13212c 68%, #070b10 100%);
+}
+.cinema-rain {
+  position: absolute; inset: 0; opacity: 0.28;
+  background-image: repeating-linear-gradient(108deg, transparent 0 18px, rgba(186, 224, 255, 0.35) 18px 19px);
+  animation: rainDrift 2.6s linear infinite;
+}
+@keyframes rainDrift { from { transform: translateY(-24px); } to { transform: translateY(24px); } }
+.cinema-tram {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
+  width: 112px; height: 148px; border-radius: 22px 22px 10px 10px;
+  background: linear-gradient(180deg, #ede5cf 0%, #ede5cf 54%, #1f4f3c 54%, #153629 100%);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.68), 0 0 42px rgba(255, 190, 100, 0.28);
+  animation: tramFloat 4.2s ease-in-out infinite;
+}
+@keyframes tramFloat { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -51.5%) scale(1.015); } }
+.tram-window {
+  position: absolute; left: 12px; right: 12px; top: 30px; height: 42px; border-radius: 6px;
+  background: linear-gradient(135deg, #ffe2a4, #f5a648);
+  box-shadow: 0 0 26px rgba(255, 196, 105, 0.72);
+}
+.tram-lights { position: absolute; top: 13px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.tram-lights i { width: 10px; height: 10px; border-radius: 50%; background: #fff4cc; box-shadow: 0 0 14px #ffd47a; display: block; }
+.ws-v-back {
+  position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 14px;
+  background: rgba(16, 18, 24, 0.5); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.22);
+  display: grid; place-items: center;
+}
+.ws-v-chip {
+  position: absolute; left: 16px; bottom: 18px; padding: 5px 10px; border-radius: 10px;
+  background: rgba(8, 10, 14, 0.52); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.16); font-size: 11px; font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.ws-v-ctrls { position: absolute; right: 16px; bottom: 15px; display: flex; gap: 7px; }
+.ws-v-btn {
+  width: 32px; height: 32px; border-radius: 16px;
+  background: rgba(16, 18, 24, 0.56); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.24); display: grid; place-items: center;
+}
+
+/* Screen 3: Single-Screen Music + Live Lyrics */
+.ws-music {
+  background: radial-gradient(circle at 42% 28%, #1e3b64 0%, #091220 55%, #000 100%);
+  padding: 46px 18px 18px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.wm-head { display: flex; align-items: center; gap: 10px; }
+.wm-art {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(180deg, #cfd6de 0%, #cfd6de 48%, #172f4d 50%, #08121f 100%);
+  border: 1px solid rgba(255,255,255,0.2); position: relative; overflow: hidden;
+}
+.wm-art::after {
+  content: ""; position: absolute; left: 50%; top: 47%; width: 3px; height: 22px; transform: translateX(-50%);
+  background: linear-gradient(180deg, #ffd89b, transparent);
+}
+.wm-title { font-size: 15px; font-weight: 700; line-height: 1.2; }
+.wm-sub { font-size: 11px; color: #95b5de; margin-top: 2px; }
+.wm-lrc-btn {
+  margin-left: auto; width: 32px; height: 32px; border-radius: 16px;
+  background: rgba(122, 189, 255, 0.22); border: 1px solid rgba(122, 189, 255, 0.45);
+  display: grid; place-items: center; color: #9bd0ff;
+}
+.wm-bar-wrap { margin-top: 4px; }
+.wm-track { height: 5px; border-radius: 3px; background: rgba(255,255,255,0.18); overflow: hidden; }
+.wm-fill { height: 100%; width: 56%; border-radius: 3px; background: linear-gradient(90deg, #4da1ff, #96cdff); transition: width 0.6s linear; }
+.wm-times { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: #95a5bc; font-variant-numeric: tabular-nums; }
+.wm-transport { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.wm-skip { width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.12); display: grid; place-items: center; }
+.wm-play {
+  width: 56px; height: 56px; border-radius: 28px;
+  background: linear-gradient(180deg, #8cc6ff, #65abff); color: #061831;
+  box-shadow: 0 8px 22px rgba(101, 171, 255, 0.4); display: grid; place-items: center;
+}
+.wm-pills { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.wm-pill {
+  height: 32px; border-radius: 16px; background: rgba(255,255,255,0.12);
+  display: grid; place-items: center; font-size: 12px; font-weight: 600;
+}
+
+.stage-caption {
+  margin-top: 66px; padding: 10px 18px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px; color: rgba(245, 245, 247, 0.72); text-align: center;
+}
+
+/* LIGHT EDITORIAL BENTO SECTION */
+.section-light {
+  background: var(--bg-light); color: var(--ink-light);
+  padding: 124px 24px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.sec-head { max-width: 680px; margin-bottom: 56px; }
+.sec-head h2 {
+  font-size: clamp(32px, 4.2vw, 52px); font-weight: 700;
+  line-height: 1.12; letter-spacing: -0.035em;
+}
+.sec-head p { margin-top: 16px; font-size: 18px; line-height: 1.65; color: var(--muted-light); }
+
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.tile {
+  position: relative; overflow: hidden; border-radius: 28px;
+  padding: 36px; background: var(--surface-light);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.045);
+  transition: transform 0.55s var(--spring), box-shadow 0.55s var(--spring);
+}
+.tile:hover { transform: translateY(-4px); box-shadow: 0 28px 66px rgba(0, 0, 0, 0.08); }
+.tile.dark-tile:hover { box-shadow: 0 32px 76px rgba(0, 0, 0, 0.28); }
+.tile.dark-tile {
+  background: linear-gradient(155deg, #101726 0%, #070a12 100%);
+  color: #f5f5f7; border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+}
+.tile.span-7 { grid-column: span 7; }
+.tile.span-5 { grid-column: span 5; }
+.tile.span-6 { grid-column: span 6; }
+.tile h3 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
+.tile p { margin-top: 10px; font-size: 15px; line-height: 1.65; color: var(--muted-light); max-width: 48ch; }
+.tile.dark-tile p { color: var(--muted-dark); }
+
+/* Live 16-week Heatmap Widget inside Bento */
+.heatmap-wrap { margin-top: 28px; padding: 20px; border-radius: 20px; background: var(--surface-tint); }
+.heatmap-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-size: 13px; color: var(--muted-light); }
+.heatmap-top strong { color: var(--ink-light); font-size: 15px; }
+.heatmap-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 5px; }
+.hm-cell {
+  aspect-ratio: 1; border-radius: 4px; background: #e5e5ea;
+  transition: transform 0.2s var(--spring);
+}
+.hm-cell:hover { transform: scale(1.28); }
+.hm-1 { background: #b8ecc8; }
+.hm-2 { background: #64d48c; }
+.hm-3 { background: #2bb961; }
+.hm-4 { background: #168a44; }
+
+/* Animated Lossless Compression Meter */
+.meter-card {
+  margin-top: 28px; padding: 22px; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.meter-row { margin-bottom: 16px; }
+.meter-row:last-child { margin-bottom: 0; }
+.meter-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: rgba(245,245,247,0.82); font-variant-numeric: tabular-nums; }
+.meter-track { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 5px; transition: width 1.15s var(--spring); }
+.meter-fill.flac { width: 100%; background: rgba(255,255,255,0.34); }
+.meter-fill.aac { width: 24%; background: linear-gradient(90deg, #4da1ff, #8fc8ff); }
+.tile.reveal-pending .meter-fill { width: 0 !important; }
+
+/* Live Synced Lyrics Preview inside Bento */
+.lrc-preview {
+  margin-top: 24px; padding: 20px 22px; border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(152, 204, 255, 0.2);
+}
+.lrc-item { font-size: 15px; line-height: 1.8; color: rgba(215, 228, 248, 0.42); cursor: pointer; transition: all 0.45s var(--spring); }
+.lrc-item:hover { color: rgba(255, 255, 255, 0.78); }
+.lrc-item.now { color: #ffffff; font-weight: 600; font-size: 17px; }
+
+/* Interactive Video Spec Widget inside Tile 3 */
+.spec-widget {
+  margin-top: 26px; padding: 20px; border-radius: 20px; background: var(--surface-tint);
+}
+.spec-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0,0,0,0.06); }
+.spec-tab {
+  padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted-light);
+  transition: all 0.28s var(--spring);
+}
+.spec-tab.active { background: #fff; color: var(--ink-light); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.spec-readout {
+  margin-top: 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.spec-size { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink-light); }
+.spec-note { font-size: 13px; color: var(--muted-light); }
+
+/* Animated Local Transfer Pipeline inside Tile 4 */
+.pipe-widget {
+  margin-top: 26px; padding: 22px 20px; border-radius: 20px; background: var(--surface-tint);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.pipe-node {
+  flex: 1; text-align: center; padding: 14px 8px; border-radius: 16px; background: #fff;
+  border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+}
+.pipe-node strong { display: block; font-size: 13px; font-weight: 650; color: var(--ink-light); margin-top: 6px; }
+.pipe-node span { display: block; font-size: 11px; color: var(--muted-light); margin-top: 2px; }
+.pipe-link {
+  width: 34px; height: 2px; position: relative; flex-shrink: 0; border-radius: 2px;
+  background: linear-gradient(90deg, rgba(0,113,227,0.2), rgba(0,113,227,0.85), rgba(0,113,227,0.2));
+  overflow: hidden;
+}
+.pipe-link::after {
+  content: ""; position: absolute; left: -12px; top: -2px; width: 12px; height: 6px; border-radius: 3px;
+  background: var(--blue); animation: pulseFlow 2s linear infinite;
+}
+@keyframes pulseFlow { from { left: -12px; } to { left: 36px; } }
+
+/* Format Matrix Chips */
+.fmt-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.fmt-tag {
+  padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  background: var(--surface-tint); color: var(--ink-light);
+}
+
+/* PRICING & TRANSPARENCY SECTION */
+.section-dark {
+  background: #000; color: var(--ink-dark); padding: 120px 24px 96px;
+}
+.price-panel {
+  max-width: 820px; margin: 0 auto; text-align: center;
+  padding: clamp(36px, 6vw, 64px); border-radius: 34px;
+  background: linear-gradient(160deg, rgba(28, 30, 36, 0.9), rgba(14, 15, 19, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.65);
+}
+.price-panel h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 700; letter-spacing: -0.035em; }
+.price-panel .lead { margin: 16px auto 0; max-width: 52ch; font-size: 17px; line-height: 1.65; color: var(--muted-dark); }
+.price-cards {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 38px; text-align: left;
+}
+.pcard {
+  padding: 28px; border-radius: 24px; background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.pcard.pro {
+  background: linear-gradient(155deg, rgba(0, 113, 227, 0.16), rgba(223, 195, 149, 0.08));
+  border-color: rgba(41, 151, 255, 0.42);
+}
+.pcard-name { font-size: 15px; font-weight: 600; color: var(--muted-dark); }
+.pcard.pro .pcard-name { color: var(--gold); }
+.pcard-val { font-size: 38px; font-weight: 700; letter-spacing: -0.03em; margin: 10px 0 12px; font-variant-numeric: tabular-nums; }
+.pcard ul { list-style: none; display: grid; gap: 9px; font-size: 14px; color: rgba(245,245,247,0.82); }
+.pcard li::before { content: "✓"; color: var(--blue-bright); margin-right: 8px; font-weight: 700; }
+
+/* Progressive scroll reveal: visible by default; JS hides only strictly below-the-fold items */
+.reveal { opacity: 1; transform: none; transition: opacity 0.75s var(--spring), transform 0.75s var(--spring); }
+.reveal.reveal-pending { opacity: 0; transform: translateY(24px); }
+
+/* Footer */
+.footer {
+  background: #000; border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 36px 24px 48px; color: var(--muted-dark); font-size: 13px;
+}
+.footer-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.footer-links { display: flex; gap: 22px; }
+.footer-links a:hover { color: #fff; }
+
+@media (max-width: 860px) {
+  .hero { padding: 92px 20px 68px; }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero-sub { margin-inline: auto; }
+  .hero-cta-row, .mode-switcher { justify-content: center; }
+  .nav-links { display: none; }
+  .tile.span-7, .tile.span-5, .tile.span-6 { grid-column: span 12; }
+  .price-cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  .reveal.reveal-pending { opacity: 1; transform: none; }
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>腕间联动 · WristLink</h1>
-  <p>把你珍藏的小说、本地音乐与短视频，优雅地带上 Apple Watch。100% 本地离线，无广告、无需注册、永不订阅。<br>Your private offline books, music, and video library for Apple Watch.</p>
-  <div class="links">
-    <a href="./privacy/"><span>隐私政策 · Privacy Policy</span><span>→</span></a>
-    <a href="./support/"><span>支持与帮助 · Support &amp; FAQ</span><span>→</span></a>
-    <a href="mailto:hanxiang1145@outlook.com"><span>联系开发者 · hanxiang1145@outlook.com</span><span>✉</span></a>
+<nav class="nav" id="globalNav">
+  <div class="nav-inner">
+    <a class="brand" href="./">
+      <span class="brand-dot" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="4" width="12" height="16" rx="3.2"/><path d="M9 2h6M9 22h6"/>
+        </svg>
+      </span>
+      <span data-lang="zh">腕间联动</span><span data-lang="en">WristLink</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features"><span data-lang="zh">核心特性</span><span data-lang="en">Features</span></a>
+      <a href="#pricing"><span data-lang="zh">买断说明</span><span data-lang="en">Pricing</span></a>
+      <a href="./support/"><span data-lang="zh">支持与帮助</span><span data-lang="en">Support</span></a>
+      <a href="./privacy/"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy</span></a>
+    </div>
+    <div class="nav-actions">
+      <button class="lang-pill" id="langToggle" type="button">EN / 中文</button>
+      <a class="nav-cta" href="https://apps.apple.com/app/id6834241649" target="_blank" rel="noopener">
+        <span data-lang="zh">前往 App Store</span><span data-lang="en">App Store</span>
+      </a>
+    </div>
   </div>
-</main>
+  <div class="scroll-bar" id="scrollBar"></div>
+</nav>
+
+<section class="hero" id="hero" data-mode="read">
+  <div class="hero-aura"></div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-version">
+        <span data-lang="zh">WristLink 1.2 · 专为 iOS 18 与 watchOS 11 打造</span>
+        <span data-lang="en">WristLink 1.2 · Built for iOS 18 &amp; watchOS 11</span>
+      </div>
+      <h1>
+        <span data-lang="zh">书、歌、视频<br>尽在抬腕之间</span>
+        <span data-lang="en">Books, Music &amp; Video.<br>All on Your Wrist.</span>
+      </h1>
+      <p class="hero-sub">
+        <span data-lang="zh">把你珍藏的小说、无损音乐与短视频离线带上 Apple Watch。零账号、零广告、零追踪，免费完整体验后一次买断终身拥有。</span>
+        <span data-lang="en">Carry your personal books, lossless music, and offline videos on Apple Watch. No accounts, no ads, no subscriptions—try free, then own Lifetime Pro forever.</span>
+      </p>
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="https://apps.apple.com/app/id6834241649" target="_blank" rel="noopener">
+          <span data-lang="zh">在 App Store 下载</span><span data-lang="en">Download on App Store</span>
+        </a>
+        <a class="btn-ghost" href="./support/">
+          <span data-lang="zh">使用指南与帮助</span><span data-lang="en">Support &amp; FAQ</span>
+        </a>
+      </div>
+      <div class="mode-switcher" role="tablist" aria-label="Watch preview modes">
+        <button class="mode-btn active" data-target="read" role="tab" aria-selected="true"><span data-lang="zh">纸感阅读</span><span data-lang="en">Reading</span></button>
+        <button class="mode-btn" data-target="video" role="tab" aria-selected="false"><span data-lang="zh">离线看片</span><span data-lang="en">Video</span></button>
+        <button class="mode-btn" data-target="music" role="tab" aria-selected="false"><span data-lang="zh">无损听歌</span><span data-lang="en">Music</span></button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="watch-rig" id="watchRig">
+        <div class="watch-strap-top"></div>
+        <div class="watch-strap-bot"></div>
+        <div class="watch-crown"></div>
+        <div class="watch-side-btn"></div>
+        <div class="watch-case">
+          <div class="watch-bezel-inner">
+            <div class="watch-oled">
+              <div class="watch-clock">9:41</div>
+
+              <!-- Reading Screen (Interactive Tap-to-Turn!) -->
+              <div class="wscreen ws-read active" id="screen-read" title="点击表盘翻页">
+                <div>
+                  <div class="ws-read-chap" id="readChap">第七章 北岸的灯塔</div>
+                  <div class="ws-read-body" id="readBody">傍晚，灯塔在薄雾里亮了起来。沈舟沿着石阶往下走，潮水正把最后一抹橘色带向远方。码头上有一张长椅，椅背上放着一封没有署名的信。</div>
+                </div>
+                <div class="ws-read-foot">
+                  <span id="readProg">68% · 余 4 页</span>
+                  <span class="ws-read-hint"><span data-lang="zh">轻点表盘翻页</span><span data-lang="en">Tap to turn</span></span>
+                </div>
+              </div>
+
+              <!-- Video Screen -->
+              <div class="wscreen ws-video" id="screen-video">
+                <div class="cinema-rain"></div>
+                <div class="cinema-tram"><div class="tram-lights"><i></i><i></i></div><div class="tram-window"></div></div>
+                <div class="ws-v-back">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </div>
+                <div class="ws-v-chip"><span data-lang="zh">雨夜电车</span><span data-lang="en">Rainy Tram</span> · <span id="vidTimer">0:42</span></div>
+                <div class="ws-v-ctrls">
+                  <button class="ws-v-btn" id="vidToggle" type="button" aria-label="Play or pause">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg>
+                  </button>
+                  <div class="ws-v-btn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Music Screen -->
+              <div class="wscreen ws-music" id="screen-music">
+                <div class="wm-head">
+                  <div class="wm-art"></div>
+                  <div>
+                    <div class="wm-title"><span data-lang="zh">海岸微光</span><span data-lang="en">Coastal Glow</span></div>
+                    <div class="wm-sub"><span data-lang="zh">林屿 · FLAC</span><span data-lang="en">Lin Yu · FLAC</span></div>
+                  </div>
+                  <div class="wm-lrc-btn" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </div>
+                </div>
+                <div class="wm-bar-wrap">
+                  <div class="wm-track"><div class="wm-fill" id="musicFill"></div></div>
+                  <div class="wm-times"><span id="musicTime">2:14</span><span>3:45</span></div>
+                </div>
+                <div class="wm-transport">
+                  <div class="wm-skip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="5" width="2.5" height="14"/></svg></div>
+                  <button class="wm-play" id="musToggle" type="button" aria-label="Play or pause music"><svg width="18" height="18" viewBox="0 0 24 24" fill="#061831"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg></button>
+                  <div class="wm-skip"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><polygon points="5 4 15 12 5 20 5 4"/><rect x="16.5" y="5" width="2.5" height="14"/></svg></div>
+                </div>
+                <div class="wm-pills">
+                  <div class="wm-pill">↻</div>
+                  <div class="wm-pill">1.0×</div>
+                  <div class="wm-pill">≡</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-caption">
+        <span data-lang="zh">点击上方标签切换表盘体验 · 阅读模式下轻点表盘可直接翻页</span>
+        <span data-lang="en">Switch modes above · Tap the Watch screen in Reading mode to turn pages</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-light" id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>
+        <span data-lang="zh">为 Apple Watch 每一寸屏幕，重新打磨离线体验。</span>
+        <span data-lang="en">Crafted for every pixel of Apple Watch, completely offline.</span>
+      </h2>
+      <p>
+        <span data-lang="zh">从 14 种电子书排版、FLAC 原生封面与双端同步歌词，到自动适配表盘画质的离线视频，所有处理都在你的设备本地完成。</span>
+        <span data-lang="en">From 14 e-book formats and native FLAC artwork with synced Watch lyrics to watch-optimized offline video—everything stays on your devices.</span>
+      </p>
+    </div>
+
+    <div class="bento">
+      <div class="tile span-7 reveal">
+        <h3><span data-lang="zh">14 种阅读格式，配 16 周阅读热力图</span><span data-lang="en">14 Book Formats &amp; 16-Week Streak Heatmap</span></h3>
+        <p>
+          <span data-lang="zh">原生解析中文与多语种排版、数学公式与目录章节；手表纯黑全屏护眼阅读，支持自定义 TTF/OTF 字体、双指互点翻页与表盘进度小组件。</span>
+          <span data-lang="en">Native parsing with custom TTF/OTF fonts, full-screen OLED Watch reader, Double Tap page turns, and watchOS face widgets.</span>
+        </p>
+        <div class="heatmap-wrap">
+          <div class="heatmap-top">
+            <strong><span data-lang="zh">连续阅读 14 天 · 近 30 天活跃 23 天</span><span data-lang="en">14-Day Streak · 23 Active Days</span></strong>
+            <span>16W</span>
+          </div>
+          <div class="heatmap-grid" id="heatmapGrid" aria-hidden="true"></div>
+        </div>
+        <div class="fmt-list">
+          <span class="fmt-tag">EPUB</span><span class="fmt-tag">TXT</span><span class="fmt-tag">MOBI</span><span class="fmt-tag">AZW3</span><span class="fmt-tag">PDF</span><span class="fmt-tag">DOCX</span><span class="fmt-tag">Markdown</span><span class="fmt-tag">LaTeX</span>
+        </div>
+      </div>
+
+      <div class="tile dark-tile span-5 reveal">
+        <h3><span data-lang="zh">无损曲库轻装上腕，双端同步歌词</span><span data-lang="en">Lossless Audio &amp; Live Watch Lyrics</span></h3>
+        <p>
+          <span data-lang="zh">iPhone 保留无损原件，传往手表自动转为 256kbps AAC 节省 75% 空间；原生解析 FLAC 封面与 M4B 章节，手表端轻点歌词即可跳播。</span>
+          <span data-lang="en">Keep lossless originals on iPhone while syncing compact 256k AAC to Watch, with native FLAC artwork, M4B chapters, and tap-to-seek Watch LRC lyrics.</span>
+        </p>
+        <div class="meter-card">
+          <div class="meter-row">
+            <div class="meter-label"><span>FLAC Original (iPhone)</span><span>42.4 MB</span></div>
+            <div class="meter-track"><div class="meter-fill flac"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-label"><span>256k AAC (Apple Watch)</span><span>9.8 MB · -75%</span></div>
+            <div class="meter-track"><div class="meter-fill aac"></div></div>
+          </div>
+        </div>
+        <div class="lrc-preview" id="lrcPreview">
+          <div class="lrc-item" data-idx="0"><span data-lang="zh">潮水把最后的暮色带向远方</span><span data-lang="en">The tide carries twilight to the sea</span></div>
+          <div class="lrc-item now" data-idx="1"><span data-lang="zh">灯塔在薄雾里亮起微光</span><span data-lang="en">A quiet lighthouse wakes in the mist</span></div>
+          <div class="lrc-item" data-idx="2"><span data-lang="zh">耳机里只剩海风与心跳的节拍</span><span data-lang="en">Only salt wind and steady heartbeats</span></div>
+        </div>
+      </div>
+
+      <div class="tile span-6 reveal">
+        <h3><span data-lang="zh">抬腕即刻看片，自动表盘超清转码</span><span data-lang="en">Offline Wrist Cinema, Auto-Optimized</span></h3>
+        <p>
+          <span data-lang="zh">iPhone 本地智能转码为 360p / 540p / 720p 表盘规格并自动跳过黑帧抽取清晰封面；手表支持上下轻滑切集、双指互点暂播、默认静音与断点续播记忆。</span>
+          <span data-lang="en">On-device 360p/540p/720p encoding with smart non-black cover frames, vertical swipe switching, Double Tap pause, default mute, and auto resume.</span>
+        </p>
+        <div class="spec-widget">
+          <div class="spec-tabs" id="specTabs">
+            <button class="spec-tab" data-q="360" type="button">360p</button>
+            <button class="spec-tab active" data-q="540" type="button">540p</button>
+            <button class="spec-tab" data-q="720" type="button">720p</button>
+          </div>
+          <div class="spec-readout">
+            <div class="spec-size" id="specSize">~42 MB</div>
+            <div class="spec-note" id="specNote"><span data-lang="zh">每 10 分钟 · 表盘锐利均衡推荐</span><span data-lang="en">per 10 min · Balanced Watch crispness</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tile span-6 reveal">
+        <h3><span data-lang="zh">零账号极速直传，100% 本地私密</span><span data-lang="en">Zero Accounts, 100% Local Transfer</span></h3>
+        <p>
+          <span data-lang="zh">支持电脑浏览器扫码局域网双向管理、iOS 系统分享直入、OPDS / WebDAV 私有书库以及 Apple Watch 独立 Wi-Fi 接收，绝不收集任何用户数据。</span>
+          <span data-lang="en">Transfer via desktop browser LAN upload, iOS Share Sheet, private OPDS/WebDAV servers, or standalone Watch Wi-Fi—zero tracking, ever.</span>
+        </p>
+        <div class="pipe-widget" aria-hidden="true">
+          <div class="pipe-node">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ink-light)" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <strong>Mac / LAN</strong><span>Wi-Fi · OPDS</span>
+          </div>
+          <div class="pipe-link"></div>
+          <div class="pipe-node">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ink-light)" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>
+            <strong>iPhone</strong><span>Local Library</span>
+          </div>
+          <div class="pipe-link"></div>
+          <div class="pipe-node">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="4" width="12" height="16" rx="3.2"/><path d="M9 2h6M9 22h6"/></svg>
+            <strong>Watch</strong><span>100% Offline</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="pricing">
+  <div class="price-panel reveal">
+    <h2><span data-lang="zh">免费体验，一次买断终身 Pro</span><span data-lang="en">Free to Try. One-Time Lifetime Pro.</span></h2>
+    <p class="lead">
+      <span data-lang="zh">无广告、无账号、永不自动续费，支持 Apple 家人共享；早期 v1.0–v1.1 付费用户升级后自动免费解锁终身 Pro。</span>
+      <span data-lang="en">No ads, no recurring subscription, Family Sharing included. Earlier v1.0–v1.1 paid users automatically unlock Lifetime Pro at no cost.</span>
+    </p>
+    <div class="price-cards">
+      <div class="pcard">
+        <div class="pcard-name"><span data-lang="zh">免费体验版</span><span data-lang="en">Free Download</span></div>
+        <div class="pcard-val"><span data-lang="zh">¥0</span><span data-lang="en">$0</span></div>
+        <ul>
+          <li><span data-lang="zh">2 本小说 + 2 首音乐 + 1 条视频完整双端同步</span><span data-lang="en">2 books + 2 tracks + 1 video full Watch sync</span></li>
+          <li><span data-lang="zh">完整手表阅读、音乐播控、LRC 歌词与观影</span><span data-lang="en">Full Watch reader, music, LRC lyrics &amp; video</span></li>
+          <li><span data-lang="zh">局域网直传与系统分享入库</span><span data-lang="en">LAN Wi-Fi transfer &amp; iOS Share Sheet</span></li>
+        </ul>
+      </div>
+      <div class="pcard pro">
+        <div class="pcard-name"><span data-lang="zh">终身买断 Pro · 支持家人共享</span><span data-lang="en">Lifetime Pro · Family Sharing</span></div>
+        <div class="pcard-val"><span data-lang="zh">¥18</span><span data-lang="en">$5</span></div>
+        <ul>
+          <li><span data-lang="zh">无限电子书、无限曲库与无限手表视频</span><span data-lang="en">Unlimited books, music &amp; Watch videos</span></li>
+          <li><span data-lang="zh">自定义 TTF/OTF 字体、TXT 净化与按卷拆分</span><span data-lang="en">Custom fonts, TXT cleanup &amp; book split</span></li>
+          <li><span data-lang="zh">OPDS / WebDAV 私有书库与无损传表压 AAC</span><span data-lang="en">OPDS/WebDAV &amp; lossless-to-AAC Watch sync</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© 2026 WristLink · 腕间联动</span>
+    <div class="footer-links">
+      <a href="./privacy/"><span data-lang="zh">隐私政策</span><span data-lang="en">Privacy Policy</span></a>
+      <a href="./support/"><span data-lang="zh">支持与帮助</span><span data-lang="en">Support &amp; FAQ</span></a>
+      <a href="mailto:hanxiang1145@outlook.com">hanxiang1145@outlook.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 1. Language auto-detect + toggle
+  var preferEn = (navigator.language || '').toLowerCase().indexOf('zh') !== 0;
+  if (location.search.indexOf('lang=en') !== -1 || (preferEn && location.search.indexOf('lang=zh') === -1)) {
+    document.body.classList.add('en');
+  }
+  document.getElementById('langToggle').addEventListener('click', function () {
+    document.body.classList.toggle('en');
+    renderReaderPage();
+  });
+
+  // 2. Interactive Apple Watch Mode Switcher
+  var hero = document.getElementById('hero');
+  var modeBtns = document.querySelectorAll('.mode-btn');
+  var screens = {
+    read: document.getElementById('screen-read'),
+    video: document.getElementById('screen-video'),
+    music: document.getElementById('screen-music')
+  };
+  function setMode(m) {
+    hero.setAttribute('data-mode', m);
+    modeBtns.forEach(function (b) {
+      var on = b.getAttribute('data-target') === m;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(screens).forEach(function (k) {
+      screens[k].classList.toggle('active', k === m);
+    });
+  }
+  modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-target')); });
+  });
+
+  // 3. Interactive Watch Reader Page Turning
+  var pagesZh = [
+    { c: '第七章 北岸的灯塔', p: '68% · 余 4 页', b: '傍晚，灯塔在薄雾里亮了起来。沈舟沿着石阶往下走，潮水正把最后一抹橘色带向远方。码头上有一张长椅，椅背上放着一封没有署名的信。' },
+    { c: '第七章 北岸的灯塔', p: '69% · 余 3 页', b: '纸角被海风吹得轻轻颤动。他停下脚步，听见远处的汽笛穿过低云，像一段被折叠起来的旧时光，在潮声里缓缓展开。' },
+    { c: '第七章 北岸的灯塔', p: '70% · 余 2 页', b: '拆开信封时，夜色已经完全落了下来。灯塔的光束扫过水面，把整条海岸线映成一条细长的银带。' }
+  ];
+  var pagesEn = [
+    { c: 'Ch. VII · North Light', p: '68% · 4 left', b: 'At dusk the lighthouse awoke in the sea mist. Walking down the wet stone steps, he watched the tide carry the last amber glow toward the horizon.' },
+    { c: 'Ch. VII · North Light', p: '69% · 3 left', b: 'On the quiet wooden bench lay an unsigned letter, its corner trembling gently in the salt breeze as a distant foghorn drifted through low clouds.' },
+    { c: 'Ch. VII · North Light', p: '70% · 2 left', b: 'By the time he opened the envelope, night had settled completely. The revolving beam swept a silver ribbon across the dark harbor.' }
+  ];
+  var pageIdx = 0;
+  function renderReaderPage() {
+    var list = document.body.classList.contains('en') ? pagesEn : pagesZh;
+    var cur = list[pageIdx % list.length];
+    document.getElementById('readChap').textContent = cur.c;
+    document.getElementById('readBody').textContent = cur.b;
+    document.getElementById('readProg').textContent = cur.p;
+  }
+  renderReaderPage();
+  document.getElementById('screen-read').addEventListener('click', function () {
+    var body = document.getElementById('readBody');
+    body.style.opacity = '0';
+    setTimeout(function () {
+      pageIdx = (pageIdx + 1) % pagesZh.length;
+      renderReaderPage();
+      body.style.opacity = '1';
+    }, 160);
+  });
+
+  // 4. Live Video Timer + Music Scrub + Synced Lyrics Loop + Video Spec Switcher
+  var vidPlaying = true, musPlaying = true, vidSec = 42, musSec = 134, lrcStep = 1;
+  document.getElementById('vidToggle').addEventListener('click', function () {
+    vidPlaying = !vidPlaying;
+    this.innerHTML = vidPlaying
+      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg>'
+      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg>';
+  });
+  document.getElementById('musToggle').addEventListener('click', function () {
+    musPlaying = !musPlaying;
+    this.innerHTML = musPlaying
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="#061831"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="#061831"><polygon points="7 4 20 12 7 20 7 4"/></svg>';
+  });
+  function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  setInterval(function () {
+    if (vidPlaying) {
+      vidSec = vidSec >= 135 ? 38 : vidSec + 1;
+      document.getElementById('vidTimer').textContent = fmt(vidSec);
+    }
+    if (musPlaying) {
+      musSec = musSec >= 220 ? 120 : musSec + 1;
+      document.getElementById('musicTime').textContent = fmt(musSec);
+      document.getElementById('musicFill').style.width = ((musSec / 225) * 100).toFixed(1) + '%';
+    }
+  }, 1000);
+  var lrcItems = document.querySelectorAll('#lrcPreview .lrc-item');
+  function setLyric(idx) {
+    lrcStep = idx;
+    lrcItems.forEach(function (el, i) { el.classList.toggle('now', i === lrcStep); });
+  }
+  lrcItems.forEach(function (el, i) { el.addEventListener('click', function () { setLyric(i); }); });
+  setInterval(function () { if (musPlaying) setLyric((lrcStep + 1) % 3); }, 2600);
+
+  var specData = {
+    '360': { size: '~22 MB', zh: '每 10 分钟 · 极致省空间长剧集', en: 'per 10 min · Ultra-compact long series' },
+    '540': { size: '~42 MB', zh: '每 10 分钟 · 表盘锐利均衡推荐', en: 'per 10 min · Balanced Watch crispness' },
+    '720': { size: '~74 MB', zh: '每 10 分钟 · 46mm 高清影院画质', en: 'per 10 min · Crisp 46mm cinema detail' }
+  };
+  var activeQ = '540';
+  function renderSpec() {
+    var d = specData[activeQ];
+    document.getElementById('specSize').textContent = d.size;
+    document.getElementById('specNote').innerHTML = '<span data-lang="zh">' + d.zh + '</span><span data-lang="en">' + d.en + '</span>';
+  }
+  document.querySelectorAll('#specTabs .spec-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeQ = btn.getAttribute('data-q');
+      document.querySelectorAll('#specTabs .spec-tab').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      renderSpec();
+    });
+  });
+
+  // 5. Subtle 3D Titanium Watch Tilt on Desktop Pointer
+  var rig = document.getElementById('watchRig');
+  if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hero.addEventListener('mousemove', function (e) {
+      var r = rig.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / 320;
+      var dy = (e.clientY - (r.top + r.height / 2)) / 320;
+      var rx = Math.max(-8, Math.min(8, -dy * 7));
+      var ry = Math.max(-10, Math.min(10, dx * 9));
+      rig.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    });
+    hero.addEventListener('mouseleave', function () {
+      rig.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  }
+
+  // 6. Generate 16-week Reading Heatmap cells
+  var hm = document.getElementById('heatmapGrid');
+  var pattern = [1,2,3,0,2,4,3,1,0,2,3,4,2,3,4,4, 2,3,0,1,3,2,4,2,3,1,4,3,2,4,3,4, 0,2,4,3,1,2,0,3,4,2,1,3,4,3,4,3, 1,3,2,4,3,0,2,4,3,2,3,4,2,4,4,4];
+  pattern.forEach(function (lvl) {
+    var d = document.createElement('div');
+    d.className = 'hm-cell' + (lvl ? ' hm-' + lvl : '');
+    hm.appendChild(d);
+  });
+
+  // 7. Progressive Scroll Reveal (never hides elements already inside viewport!) + Adaptive Nav
+  var reveals = document.querySelectorAll('.reveal');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.remove('reveal-pending');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    reveals.forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.96) {
+        el.classList.add('reveal-pending');
+        io.observe(el);
+      }
+    });
+  }
+
+  var nav = document.getElementById('globalNav');
+  var bar = document.getElementById('scrollBar');
+  var feat = document.getElementById('features');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    var r = feat.getBoundingClientRect();
+    nav.classList.toggle('on-light', r.top <= 56 && r.bottom > 56);
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
